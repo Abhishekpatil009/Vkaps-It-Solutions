@@ -24,51 +24,60 @@ const Register = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <form style={styles.card} onSubmit={registerUser}>
-        <h2>Register</h2>
+    <div style={styles.outerContainer}>
+      <div style={styles.container}>
+        <form style={styles.card} onSubmit={registerUser}>
+          <h2>Register</h2>
 
-        <input
-          type="text"
-          placeholder="Name"
-          style={styles.input}
-          onChange={(e) => setName(e.target.value)}
-        />
+          <input
+            type="text"
+            placeholder="Name"
+            style={styles.input}
+            onChange={(e) => setName(e.target.value)}
+          />
 
-        <input
-          type="email"
-          placeholder="Email"
-          style={styles.input}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+          <input
+            type="email"
+            placeholder="Email"
+            style={styles.input}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-        <input
-          type="password"
-          placeholder="Password"
-          style={styles.input}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+          <input
+            type="password"
+            placeholder="Password"
+            style={styles.input}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-        <button style={styles.btn} type="submit">
-          Register
-        </button>
+          <button style={styles.btn} type="submit">
+            Register
+          </button>
 
-        <p>
-          Already have an account?{" "}
-          <a href="/login" style={{ color: "blue" }}>
-            Login
-          </a>
-        </p>
-      </form>
+          <p>
+            Already have an account?{" "}
+            <a href="/login" style={{ color: "blue" }}>
+              Login
+            </a>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };
 
 const styles = {
+  outerContainer: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh", // full viewport height
+    width: "100vw",  // full viewport width
+  },
   container: {
     display: "flex",
     justifyContent: "center",
-    marginTop: "50px",
+    width: "100%", // ensures form is centered horizontally
   },
   card: {
     width: "350px",

@@ -19,20 +19,39 @@ const ProductDetails = () => {
     }
   };
 
-  if (!product) return <h2>Loading...</h2>;
+  if (!product) return <h2 style={{ textAlign: "center" }}>Loading...</h2>;
 
   return (
-    <div style={{ padding: "20px", maxWidth: "600px", margin: "0 auto" }}>
-      <img
-        src={product.imageUrl}
-        alt={product.name}
-        style={{ width: "100%", objectFit: "cover", borderRadius: "10px" }}
-      />
-      <h1>{product.name}</h1>
-      <h2>₹{product.price}</h2>
-      <p>Category: {product.category}</p>
-      <p>{product.inStock ? "In Stock" : "Out of stock"}</p>
-      <p>Created At: {new Date(product.createdAt).toLocaleString()}</p>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        padding: "20px",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "600px",
+          width: "100%",
+          textAlign: "center",
+        }}
+      >
+        <img
+          src={product.imageUrl}
+          alt={product.name}
+          style={{
+            width: "100%",
+            objectFit: "cover",
+            borderRadius: "10px",
+          }}
+        />
+
+        <h1>{product.name}</h1>
+        <h2>₹{product.price}</h2>
+        <p>Category: {product.category}</p>
+        <p>{product.inStock ? "In Stock" : "Out of stock"}</p>
+        <p>Created At: {new Date(product.createdAt).toLocaleString()}</p>
+      </div>
     </div>
   );
 };

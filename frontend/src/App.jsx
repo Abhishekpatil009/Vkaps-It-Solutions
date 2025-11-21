@@ -6,10 +6,12 @@ import CreateProduct from "../src/components/pages/Admin/CreateProduct";
 import EditProduct from "../src/components/pages/Admin/EditProduct";
 import Login from '../src/components/pages/Auth/Login'
 import Register from '../src/components/pages/Auth/Register'
+import Navbar from './components/pages/Nav/Navbar';
 
 function App() {
   return (
     <BrowserRouter>
+    <Navbar/>
       <Routes>
         <Route path="/" element={<ProductList />} />
         <Route path="/login" element={<Login />} />

@@ -28,44 +28,53 @@ const Login = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <form style={styles.card} onSubmit={loginUser}>
-        <h2>Login</h2>
+    <div style={styles.outerContainer}>
+      <div style={styles.container}>
+        <form style={styles.card} onSubmit={loginUser}>
+          <h2>Login</h2>
 
-        <input
-          type="email"
-          placeholder="Email"
-          style={styles.input}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+          <input
+            type="email"
+            placeholder="Email"
+            style={styles.input}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-        <input
-          type="password"
-          placeholder="Password"
-          style={styles.input}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+          <input
+            type="password"
+            placeholder="Password"
+            style={styles.input}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-        <button style={styles.btn} type="submit">
-          Login
-        </button>
+          <button style={styles.btn} type="submit">
+            Login
+          </button>
 
-        <p>
-          Don’t have an account?{" "}
-          <a href="/register" style={{ color: "blue" }}>
-            Register
-          </a>
-        </p>
-      </form>
+          <p>
+            Don’t have an account?{" "}
+            <a href="/register" style={{ color: "blue" }}>
+              Register
+            </a>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };
 
 const styles = {
+  outerContainer: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",       // full viewport height
+    width: "100vw",        // full viewport width
+  },
   container: {
     display: "flex",
     justifyContent: "center",
-    marginTop: "50px",
+    width: "100%",          // ensures the form is centered horizontally
   },
   card: {
     width: "350px",
